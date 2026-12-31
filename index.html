@@ -1781,6 +1781,7 @@ transform.rotation = <span class="ty">Quaternion</span>.<span class="fn">Slerp</
     tech: "Rigid-body integration applies Newton's second law (a = F/m) and torque (\u03b1 = \u03c4/I, where I is the inertia tensor) over fixed timesteps \u0394t to prevent integration instability and frame-rate-dependent trajectories. Semi-implicit (symplectic) Euler updates velocity before position for superior energy stability. Restitution e \u2208 [0,1] scales post-collision bounce impulse, friction opposes tangential relative velocity (Coulomb cone: static vs. dynamic), and buoyancy applies Archimedes' upward force proportional to displaced fluid volume.",
     tier: "beginner",
     cat: "Physics",
+    playground2: "timestep",
     title: "Physics Dynamics & FixedUpdate",
     eli5: "Dynamics is the rulebook that makes pretend worlds feel heavy and believable instead of floaty. Force gives a toy a push, Friction decides whether the floor feels like sticky carpet or slick ice, Restitution controls whether it bounces like rubber or flops like Play-Doh, and Buoyancy pushes boats back up when they dip underwater. Running all of this on a steady heartbeat (FixedUpdate) keeps jumps and crashes feeling the exact same on a budget phone and a high-refresh gaming PC.",
     body: `<ul>
@@ -1822,7 +1823,6 @@ transform.rotation = <span class="ty">Quaternion</span>.<span class="fn">Slerp</
       <li><strong>CCD:</strong> Sweeps movement between frames so fast projectiles never tunnel through thin walls.</li>
     </ul>`,
     playground: "aabb",
-    playground2: "timestep",
     img: { key: "hull", alt: "Convex hull diagram", cap: "Convex Hull wraps points like tight gift-wrap with zero dents.", srcUrl: "https://www.geeksforgeeks.org/dsa/convex-hull-using-graham-scan/", srcLabel: "GeeksforGeeks" },
     codeLabel: "SweptCheck.cs",
     codeJr: `<span class="cm">// Junior: fast projectile teleports past thin walls</span>
@@ -2766,7 +2766,7 @@ function renderCodeBlock(t) {
       <span>${t.codeLabel || "Snippet"}</span>
       <div style="display:flex; gap:6px; align-items:center;">${tabsHtml}<button class="copy-btn" type="button" data-copy-id="${t.id}">Copy</button></div>
     </div>
-    <pre><code>${highlightCSharp(shownCode)}</code></pre>
+    <pre><code>${shownCode.includes('<span class="') ? shownCode : highlightCSharp(shownCode)}</code></pre>
   </div>`;
 }
 
@@ -3341,12 +3341,96 @@ document.querySelectorAll("#srsRow .srs-btn").forEach(btn => {
   });
 });
 
+/* ----- FILTER, SEARCH & UNIVERSAL CARD CONTROLS ----- */
+document.getElementById("searchInput")?.addEventListener("input", e => {
+  state.search = e.target.value;
+  renderCards();
+});
+
+document.querySelectorAll("#tierPills .pill-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#tierPills .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.tier = btn.dataset.tier;
+    renderCards();
+  });
+});
+
+document.querySelectorAll("#catPills .pill-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#catPills .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.cat = btn.dataset.cat;
+    renderCards();
+  });
+});
+
+document.getElementById("resetFiltersBtn")?.addEventListener("click", () => {
+  state.tier = "all";
+  state.cat = "all";
+  state.search = "";
+  state.onlyStarred = false;
+  const sEl = document.getElementById("searchInput");
+  if (sEl) sEl.value = "";
+  document.querySelectorAll("#tierPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === "all"));
+  document.querySelectorAll("#catPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+  document.getElementById("filterStarredBtn")?.classList.remove("active");
+  renderCards();
+});
+
+document.getElementById("toggleAllBtn")?.addEventListener("click", e => {
+  allCollapsed = !allCollapsed;
+  TOPICS.forEach(t => { state.collapsed[t.id] = allCollapsed; });
+  e.currentTarget.textContent = allCollapsed ? "Expand All" : "Collapse All";
+  renderCards();
+});
+
+document.querySelectorAll("#globalExplainBar [data-gexp]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.gexp;
+    state.explainMode = mode;
+    state.explainOverride = {};
+    document.querySelectorAll("#globalExplainBar [data-gexp]").forEach(b => {
+      b.classList.remove("active", "active-eli5", "active-tech");
+    });
+    btn.classList.add(mode === "eli5" ? "active-eli5" : mode === "tech" ? "active-tech" : "active");
+    renderCards();
+  });
+});
+
+document.querySelectorAll("#globalCodeBar [data-gcode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const codeMode = btn.dataset.gcode;
+    TOPICS.forEach(t => { state.codeTab[t.id] = codeMode; });
+    document.querySelectorAll("#globalCodeBar [data-gcode]").forEach(b => {
+      b.classList.remove("active", "active-eli5", "active-tech");
+    });
+    btn.classList.add(codeMode === "jr" ? "active-eli5" : "active-tech");
+    renderCards();
+  });
+});
+
+document.getElementById("toggleAllAnswersBtn")?.addEventListener("click", e => {
+  allAnswersOpen = !allAnswersOpen;
+  e.currentTarget.textContent = allAnswersOpen ? "Hide All Answers" : "Reveal All Answers";
+  e.currentTarget.classList.toggle("active", allAnswersOpen);
+  renderCards();
+});
+
+document.getElementById("toggleAllNotesBtn")?.addEventListener("click", e => {
+  allNotesOpen = !allNotesOpen;
+  e.currentTarget.textContent = allNotesOpen ? "Hide All Notes" : "Show All Notes";
+  e.currentTarget.classList.toggle("active", allNotesOpen);
+  renderCards();
+});
+
 document.querySelectorAll("[data-mode]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     state.mode = btn.dataset.mode;
-    document.body.className = "mode-" + state.mode;
+    document.body.classList.remove("mode-scroll", "mode-spen", "mode-draw");
+    document.body.classList.add("mode-" + state.mode);
     showToast(state.mode === "spen" ? "S Pen Auto: Finger scrolls, S Pen draws" : state.mode === "draw" ? "Draw Mode active" : "Scroll Mode active");
   });
 });
@@ -3857,13 +3941,15 @@ document.querySelectorAll("[data-mrate]").forEach(btn => {
     const t = mockQueue[mockIdx];
     const now = Date.now();
     const prev = state.srs[t.id] || { reps: 0, interval: 0 };
+    const prevDays = prev.intervalDays || prev.interval || 1;
+    const prevReps = prev.reps || 0;
     if (rate === "again") {
-      state.srs[t.id] = { reps: 0, interval: 0, due: now + 60 * 1000 };
+      state.srs[t.id] = { reps: 0, intervalDays: 0, due: now + 60 * 1000 };
     } else if (rate === "hard") {
-      state.srs[t.id] = { reps: prev.reps + 1, interval: 1, due: now + 86400 * 1000 };
+      state.srs[t.id] = { reps: prevReps + 1, intervalDays: Math.max(1, prevDays), due: now + Math.max(1, prevDays) * 86400 * 1000 };
     } else {
-      const iv = prev.interval ? Math.round(prev.interval * 2.5) : 4;
-      state.srs[t.id] = { reps: prev.reps + 1, interval: iv, due: now + iv * 86400 * 1000 };
+      const iv = Math.max(4, Math.round(prevDays * 2.2));
+      state.srs[t.id] = { reps: prevReps + 1, intervalDays: iv, due: now + iv * 86400 * 1000 };
       state.learned[t.id] = true;
     }
     saveState();
