@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gamedev-hub-v1';
+const CACHE_NAME = 'gamedev-hub-v4';
 const ASSETS = [
   './',
   './index.html',
