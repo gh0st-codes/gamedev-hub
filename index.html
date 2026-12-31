@@ -578,7 +578,7 @@ pre {
 .mini-table th, .mini-table td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--hair); }
 .mini-table th { font-family: 'Fredoka', sans-serif; background: #F5F2EA; }
 
-/* Modals (Flashcard Quiz & Cloud Sync) */
+/* Modals (Flashcard Quiz & Dialogs) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -865,18 +865,19 @@ body.zen-mode .zen-exit-pill { display: inline-flex; align-items: center; gap: 6
 .toc-fab {
   position: fixed;
   left: 14px;
-  bottom: 18px;
+  top: 14px;
   z-index: 1050;
   background: var(--card-bg);
   color: var(--ink);
   border: 1.5px solid var(--hair);
   border-radius: 999px;
-  padding: 8px 13px;
+  padding: 7px 13px;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0,0,0,0.12);
 }
+body.zen-mode .toc-fab { top: 12px; left: 12px; }
 .toc-drawer {
   position: fixed;
   top: 0;
@@ -1249,6 +1250,148 @@ body.pat-plain {
   color: var(--mute);
 }
 
+
+/* ===== v10 Compact Minimizable Pen Bar & Color Popover ===== */
+.pen-bar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1050;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 9px;
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+}
+.pen-bar .pb-btn {
+  padding: 4px 8px;
+  font-size: 11.2px;
+}
+.pen-bar .bar-sep {
+  height: 15px;
+  margin: 0 1px;
+}
+.pen-bar.minimized {
+  display: none !important;
+}
+.pen-restore-fab {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 1050;
+  background: rgba(26, 29, 36, 0.96);
+  color: #FFF;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.26);
+  align-items: center;
+  gap: 7px;
+}
+.pen-restore-fab.show { display: inline-flex; }
+.pen-restore-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  display: inline-block;
+}
+.color-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #2D3340;
+  color: #E6EDF3;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 999px;
+  padding: 3px 8px 3px 5px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.color-trigger-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  display: inline-block;
+}
+.color-popover {
+  display: none;
+  position: fixed;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1060;
+  background: rgba(26, 29, 36, 0.97);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.34);
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: min(330px, calc(100vw - 28px));
+  justify-content: center;
+  align-items: center;
+}
+.color-popover.open { display: flex; }
+@media print {
+  .pen-bar, .pen-restore-fab, .color-popover { display: none !important; }
+}
+/* Push hero slightly clear of top-left Topics pill on wide screens */
+@media (max-width: 1240px) {
+  .hero { padding-top: 42px; }
+}
+
+
+/* ===== v11 Exclusive Full Focus Mode ===== */
+body.zen-mode {
+  padding-top: 26px !important;
+  padding-bottom: 42px !important;
+}
+body.zen-mode .hero,
+body.zen-mode .controls,
+body.zen-mode .toc-fab {
+  display: none !important;
+}
+body.zen-mode:not(.zen-ink-on) .pen-bar,
+body.zen-mode:not(.zen-ink-on) .pen-restore-fab,
+body.zen-mode:not(.zen-ink-on) .color-popover {
+  display: none !important;
+}
+body.zen-mode .app-wrap {
+  max-width: 920px;
+}
+.zen-exit-pill {
+  padding: 4px 6px !important;
+  gap: 4px !important;
+  background: rgba(26, 29, 36, 0.88) !important;
+  backdrop-filter: blur(8px);
+}
+.zen-sub-btn {
+  background: transparent;
+  color: #F1F5F9;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.zen-sub-btn:hover { background: rgba(255,255,255,0.14); }
+.zen-sub-btn.zen-close { background: #C0392B; border-color: #C0392B; color: #fff; }
+.zen-sub-btn.active { background: #4F7BFF; border-color: #4F7BFF; color: #fff; }
+
 </style>
 </head>
 <body class="mode-scroll">
@@ -1265,8 +1408,8 @@ body.pat-plain {
       <div class="top-actions">
         <button class="btn btn-accent" id="quizModeBtn" type="button">Quiz Me (SRS)</button>
         <button class="btn" id="mockModeBtn" type="button">Mock Interview</button>
+        <button class="btn" id="fullFocusTopBtn" type="button" title="Exclusive Fullscreen Focus Mode">⛶ Full Focus</button>
         <button class="btn" id="installPwaBtn" type="button" style="display:none">Install App</button>
-        <button class="btn" id="cloudSyncBtn" type="button">Cloud Sync</button>
         <button class="btn" id="exportBtn" type="button">Export JSON</button>
         <button class="btn" id="importBtn" type="button">Import JSON</button>
         <input type="file" id="importFile" accept=".json,application/json" style="display:none">
@@ -1413,52 +1556,34 @@ body.pat-plain {
   </div>
 </div>
 
-<!-- Optional Cloud Sync Modal (GitHub Gist) -->
-<div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-label="Cloud sync settings">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Optional Cloud Sync (GitHub Gist)</h3>
-      <button class="mini-btn" id="closeSyncBtn" type="button">Close</button>
-    </div>
-    <p style="font-size:13.5px; color:var(--ink2); margin-top:0;">
-      To sync checkboxes, personal notes, SRS schedule &amp; stylus ink automatically across laptop and tablet with zero backend, paste a private GitHub Gist ID and a Personal Access Token (with only <code>gist</code> scope). Credentials stay strictly in this browser's localStorage.
-    </p>
-    <div class="sync-field">
-      <label for="gistIdInput">Gist ID</label>
-      <input type="text" id="gistIdInput" placeholder="e.g. a1b2c3d4e5f6...">
-    </div>
-    <div class="sync-field">
-      <label for="gistTokenInput">GitHub Token (gist scope)</label>
-      <input type="password" id="gistTokenInput" placeholder="ghp_...">
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-      <button class="btn btn-dark" id="gistSaveBtn" type="button">Save Keys</button>
-      <button class="btn btn-accent" id="gistPushBtn" type="button">Push to Gist</button>
-      <button class="btn" id="gistPullBtn" type="button">Pull from Gist</button>
-    </div>
-    <p style="font-size:12px; color:var(--mute); margin:12px 0 0;">
-      <strong>Offline tip on GitHub Pages:</strong> Tap <em>Add to Home Screen</em> / <em>Install App</em> in Chrome, Edge, or Samsung Internet for full-screen app mode. Use <strong>Export / Import JSON</strong> anytime for 100% offline backups.
-    </p>
-  </div>
-</div>
-
-<!-- Floating S Pen / Scribble Toolbar -->
-<nav class="pen-bar" aria-label="Stylus scribble toolbar">
+<!-- Floating S Pen / Scribble Toolbar (Compact + Minimizable) -->
+<nav class="pen-bar" id="penBar" aria-label="Stylus scribble toolbar">
   <button class="pb-btn active" data-mode="scroll" type="button" title="Normal scroll &amp; click">Scroll</button>
-  <button class="pb-btn" data-mode="spen" type="button" title="Finger scrolls, S Pen draws">S Pen Auto</button>
+  <button class="pb-btn" data-mode="spen" type="button" title="Finger scrolls, S Pen draws">S Pen</button>
   <button class="pb-btn" data-mode="draw" type="button" title="Mouse, finger &amp; pen draw">Draw</button>
   <span class="bar-sep"></span>
   <button class="pb-btn active" data-tool="pen" type="button" title="Crisp fine pen">Pen</button>
   <button class="pb-btn" data-tool="marker" type="button" title="Bold solid marker">Marker</button>
   <button class="pb-btn" data-tool="pencil" type="button" title="Soft grainy pencil">Pencil</button>
-  <button class="pb-btn" data-tool="hl" type="button" title="Wide translucent highlighter">Highlight</button>
-  <button class="pb-btn" data-tool="eraser" type="button" title="Erase whole strokes">Stroke Erase</button>
-  <button class="pb-btn" data-tool="precision_eraser" type="button" title="Precision tip eraser">Fine Erase</button>
+  <button class="pb-btn" data-tool="hl" type="button" title="Wide translucent highlighter">HL</button>
+  <button class="pb-btn" data-tool="eraser" type="button" title="Erase whole strokes">Erase</button>
+  <button class="pb-btn" data-tool="precision_eraser" type="button" title="Precision tip eraser">Fine</button>
   <span class="bar-sep"></span>
+  <button class="color-trigger-btn" id="colorPopBtn" type="button" title="Choose ink color" aria-expanded="false">
+    <span class="color-trigger-dot" id="colorTriggerDot" style="background:#1A1D24"></span>▾
+  </button>
   <button class="pb-btn active" data-size="sm" type="button" title="Thin width">S</button>
   <button class="pb-btn" data-size="md" type="button" title="Medium width">M</button>
   <button class="pb-btn" data-size="lg" type="button" title="Thick width">L</button>
   <span class="bar-sep"></span>
+  <button class="pb-btn" id="undoBtn" type="button" title="Undo last action">↶</button>
+  <button class="pb-btn" id="redoBtn" type="button" title="Redo last undone action">↷</button>
+  <button class="pb-btn pb-danger" id="clearAllInkBtn" type="button" title="Clear all ink on every card">Clear</button>
+  <span class="bar-sep"></span>
+  <button class="pb-btn" id="penMinBtn" type="button" title="Minimize toolbar">▾</button>
+</nav>
+
+<div class="color-popover" id="colorPopover" aria-label="Ink color palette">
   <button class="swatch active" data-color="#1A1D24" style="background:#1A1D24" type="button" title="Black" aria-label="Black"></button>
   <button class="swatch" data-color="#6C757D" style="background:#6C757D" type="button" title="Graphite Grey" aria-label="Graphite Grey"></button>
   <button class="swatch" data-color="#1971C2" style="background:#1971C2" type="button" title="Standard Blue" aria-label="Standard Blue"></button>
@@ -1476,11 +1601,11 @@ body.pat-plain {
   <label class="color-picker-wrap" title="Custom color">
     <input type="color" id="customColorInput" value="#1A1D24" aria-label="Pick custom ink color">
   </label>
-  <span class="bar-sep"></span>
-  <button class="pb-btn" id="undoBtn" type="button" title="Undo last action">Undo</button>
-  <button class="pb-btn" id="redoBtn" type="button" title="Redo last undone action">Redo</button>
-  <button class="pb-btn pb-danger" id="clearAllInkBtn" type="button" title="Clear all ink on every card">Clear All</button>
-</nav>
+</div>
+
+<button class="pen-restore-fab" id="penRestoreBtn" type="button" title="Show scribble toolbar">
+  <span class="pen-restore-dot" id="penRestoreDot" style="background:#1A1D24"></span>✎ Tools
+</button>
 
 <!-- Clear All Ink Confirmation Modal -->
 <div class="modal-backdrop" id="clearAllModal" role="dialog" aria-modal="true" aria-label="Confirm clear all ink">
@@ -1501,7 +1626,11 @@ body.pat-plain {
 <div id="toast" role="status" aria-live="polite"></div>
 
 
-<button class="zen-exit-pill" id="zenExitBtn" type="button">✕ Exit Focus Mode</button>
+<div class="zen-exit-pill" id="zenBar" role="toolbar" aria-label="Focus mode controls">
+  <button class="zen-sub-btn" id="zenTocBtn" type="button" title="Jump to topic">☰</button>
+  <button class="zen-sub-btn" id="zenInkBtn" type="button" title="Toggle scribble tools">✎ Ink</button>
+  <button class="zen-sub-btn zen-close" id="zenExitBtn" type="button" title="Exit Full Focus (Esc)">✕ Exit Focus</button>
+</div>
 
 <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
   <span>New version available</span>
@@ -3212,135 +3341,6 @@ document.querySelectorAll("#srsRow .srs-btn").forEach(btn => {
   });
 });
 
-/* ----- OPTIONAL GITHUB GIST CLOUD SYNC ----- */
-const SYNC_KEY = "gamedev_hub_gist_cfg";
-function getGistCfg() {
-  try { return JSON.parse(localStorage.getItem(SYNC_KEY) || "{}"); } catch (e) { return {}; }
-}
-document.getElementById("cloudSyncBtn").addEventListener("click", () => {
-  const cfg = getGistCfg();
-  document.getElementById("gistIdInput").value = cfg.id || "";
-  document.getElementById("gistTokenInput").value = cfg.token || "";
-  document.getElementById("syncModal").classList.add("open");
-});
-document.getElementById("closeSyncBtn").addEventListener("click", () => document.getElementById("syncModal").classList.remove("open"));
-document.getElementById("gistSaveBtn").addEventListener("click", () => {
-  try {
-    localStorage.setItem(SYNC_KEY, JSON.stringify({
-      id: document.getElementById("gistIdInput").value.trim(),
-      token: document.getElementById("gistTokenInput").value.trim()
-    }));
-    showToast("Saved Gist config locally");
-  } catch (e) { showToast("Storage blocked"); }
-});
-document.getElementById("gistPushBtn").addEventListener("click", async () => {
-  const cfg = getGistCfg();
-  if (!cfg.id || !cfg.token) { showToast("Enter & save Gist ID + token first"); return; }
-  try {
-    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.id)}`, {
-      method: "PATCH",
-      headers: { "Authorization": `Bearer ${cfg.token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ files: { "gamedev-hub-sync.json": { content: JSON.stringify({ learned: state.learned, strokes: state.strokes, notes: state.notes, srs: state.srs }) } } })
-    });
-    if (!res.ok) throw new Error(res.statusText);
-    showToast("Pushed progress & ink to Gist!");
-  } catch (e) { showToast("Sync push failed — check Gist ID/token"); }
-});
-document.getElementById("gistPullBtn").addEventListener("click", async () => {
-  const cfg = getGistCfg();
-  if (!cfg.id || !cfg.token) { showToast("Enter & save Gist ID + token first"); return; }
-  try {
-    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.id)}`, {
-      headers: { "Authorization": `Bearer ${cfg.token}` }
-    });
-    if (!res.ok) throw new Error(res.statusText);
-    const data = await res.json();
-    const raw = data.files && data.files["gamedev-hub-sync.json"] && data.files["gamedev-hub-sync.json"].content;
-    if (!raw) { showToast("No sync file found in Gist yet"); return; }
-    const p = JSON.parse(raw);
-    state.learned = p.learned || {}; state.strokes = p.strokes || {}; state.notes = p.notes || {}; state.srs = p.srs || {}; state.starred = p.starred || {};
-    saveState(); updateProgress(); renderCards();
-    showToast("Pulled latest progress & ink!");
-  } catch (e) { showToast("Sync pull failed — check Gist ID/token"); }
-});
-
-/* ----- FILTERS, COLLAPSE & TOOLBAR ----- */
-document.getElementById("tierPills").addEventListener("click", e => {
-  const btn = e.target.closest("[data-tier]");
-  if (!btn) return;
-  document.querySelectorAll("#tierPills .pill-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  state.tier = btn.dataset.tier;
-  renderCards();
-});
-document.getElementById("catPills").addEventListener("click", e => {
-  const btn = e.target.closest("[data-cat]");
-  if (!btn) return;
-  document.querySelectorAll("#catPills .pill-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  state.cat = btn.dataset.cat;
-  renderCards();
-});
-document.getElementById("globalExplainBar").addEventListener("click", e => {
-  const btn = e.target.closest("[data-gexp]");
-  if (!btn) return;
-  const m = btn.dataset.gexp;
-  state.explainMode = m;
-  state.explainOverride = {};
-  document.querySelectorAll("#globalExplainBar .exp-btn").forEach(b => {
-    b.classList.remove("active", "active-eli5", "active-tech");
-    if (b.dataset.gexp === m) {
-      b.classList.add(m === "eli5" ? "active-eli5" : m === "tech" ? "active-tech" : "active");
-    }
-  });
-  renderCards();
-  showToast(m === "eli5" ? "Showing ELI5 explanations" : m === "tech" ? "Showing Technical explanations" : "Showing Both explanations");
-});
-document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderCards(); });
-document.getElementById("toggleAllBtn").addEventListener("click", () => {
-  allCollapsed = !allCollapsed;
-  TOPICS.forEach(t => state.collapsed[t.id] = allCollapsed);
-  document.getElementById("toggleAllBtn").textContent = allCollapsed ? "Expand All" : "Collapse All";
-  renderCards();
-});
-document.getElementById("globalCodeBar").addEventListener("click", e => {
-  const btn = e.target.closest("[data-gcode]");
-  if (!btn) return;
-  const mode = btn.dataset.gcode;
-  TOPICS.forEach(t => state.codeTab[t.id] = mode);
-  document.querySelectorAll("#globalCodeBar .exp-btn").forEach(b => {
-    b.classList.remove("active-jr", "active-tech");
-    if (b.dataset.gcode === mode) b.classList.add(mode === "jr" ? "active-jr" : "active-tech");
-  });
-  renderCards();
-  showToast(mode === "jr" ? "Switched all dual snippets to Junior" : "Switched all dual snippets to Senior");
-});
-
-document.getElementById("toggleAllAnswersBtn").addEventListener("click", () => {
-  allAnswersOpen = !allAnswersOpen;
-  document.getElementById("toggleAllAnswersBtn").textContent = allAnswersOpen ? "Hide All Answers" : "Reveal All Answers";
-  renderCards();
-});
-
-document.getElementById("toggleAllNotesBtn").addEventListener("click", () => {
-  allNotesOpen = !allNotesOpen;
-  document.getElementById("toggleAllNotesBtn").textContent = allNotesOpen ? "Hide Empty Notes" : "Show All Notes";
-  renderCards();
-});
-
-document.getElementById("customColorInput").addEventListener("input", e => {
-  state.color = e.target.value;
-  document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
-});
-
-document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-  state.tier = "all"; state.cat = "all"; state.search = "";
-  document.getElementById("searchInput").value = "";
-  document.querySelectorAll("#tierPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === "all"));
-  document.querySelectorAll("#catPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
-  renderCards();
-});
-
 document.querySelectorAll("[data-mode]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
@@ -3746,8 +3746,37 @@ document.getElementById("fontSelect")?.addEventListener("change", e => {
 document.getElementById("lhSelect")?.addEventListener("change", e => {
   state.lh = e.target.value; applyReadingPrefs(); saveState();
 });
-document.getElementById("zenModeBtn").addEventListener("click", () => document.body.classList.add("zen-mode"));
-document.getElementById("zenExitBtn").addEventListener("click", () => document.body.classList.remove("zen-mode"));
+function enterFullFocus() {
+  document.body.classList.add("zen-mode");
+  document.body.classList.remove("zen-ink-on");
+  document.getElementById("zenInkBtn")?.classList.remove("active");
+  const el = document.documentElement;
+  if (el.requestFullscreen && !document.fullscreenElement) {
+    el.requestFullscreen().catch(() => {});
+  }
+  showToast("Full Focus Mode — Press Esc to exit");
+}
+function exitFullFocus() {
+  document.body.classList.remove("zen-mode", "zen-ink-on");
+  document.getElementById("zenInkBtn")?.classList.remove("active");
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+document.getElementById("zenModeBtn")?.addEventListener("click", enterFullFocus);
+document.getElementById("fullFocusTopBtn")?.addEventListener("click", enterFullFocus);
+document.getElementById("zenExitBtn")?.addEventListener("click", exitFullFocus);
+document.getElementById("zenTocBtn")?.addEventListener("click", openToc);
+document.getElementById("zenInkBtn")?.addEventListener("click", e => {
+  const on = document.body.classList.toggle("zen-ink-on");
+  e.currentTarget.classList.toggle("active", on);
+});
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && document.body.classList.contains("zen-mode")) {
+    document.body.classList.remove("zen-mode", "zen-ink-on");
+    document.getElementById("zenInkBtn")?.classList.remove("active");
+  }
+});
 
 /* Timed Mock Interview Mode */
 const mockModal = document.getElementById("mockModal");
@@ -3889,6 +3918,66 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     });
   });
 }
+
+/* ===== v10 Compact Toolbar: Color Popover & Minimize/Restore ===== */
+(function() {
+  const penBar = document.getElementById("penBar");
+  const penMinBtn = document.getElementById("penMinBtn");
+  const penRestoreBtn = document.getElementById("penRestoreBtn");
+  const colorPopBtn = document.getElementById("colorPopBtn");
+  const colorPopover = document.getElementById("colorPopover");
+  const triggerDot = document.getElementById("colorTriggerDot");
+  const restoreDot = document.getElementById("penRestoreDot");
+
+  const syncColorDots = (hex) => {
+    if (triggerDot) triggerDot.style.background = hex;
+    if (restoreDot) restoreDot.style.background = hex;
+  };
+  document.querySelectorAll("#colorPopover .swatch").forEach(sw => {
+    sw.addEventListener("click", () => {
+      syncColorDots(sw.dataset.color);
+      colorPopover.classList.remove("open");
+      colorPopBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+  document.getElementById("customColorInput")?.addEventListener("input", e => {
+    syncColorDots(e.target.value);
+  });
+
+  colorPopBtn?.addEventListener("click", e => {
+    e.stopPropagation();
+    const isOpen = colorPopover.classList.toggle("open");
+    colorPopBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", e => {
+    if (!colorPopover.contains(e.target) && !colorPopBtn.contains(e.target)) {
+      colorPopover.classList.remove("open");
+      colorPopBtn?.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const PEN_MIN_KEY = "gamedev_hub_pen_min";
+  const applyPenMin = (isMin) => {
+    penBar.classList.toggle("minimized", isMin);
+    penRestoreBtn.classList.toggle("show", isMin);
+    if (isMin) {
+      colorPopover.classList.remove("open");
+      colorPopBtn?.setAttribute("aria-expanded", "false");
+    }
+  };
+  try {
+    if (localStorage.getItem(PEN_MIN_KEY) === "1") applyPenMin(true);
+  } catch (e) {}
+  penMinBtn?.addEventListener("click", () => {
+    applyPenMin(true);
+    try { localStorage.setItem(PEN_MIN_KEY, "1"); } catch (e) {}
+  });
+  penRestoreBtn?.addEventListener("click", () => {
+    applyPenMin(false);
+    try { localStorage.setItem(PEN_MIN_KEY, "0"); } catch (e) {}
+  });
+})();
+
 </script>
 </body>
 </html>
