@@ -229,7 +229,7 @@ h1 {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 15;
+  z-index: 60;
   pointer-events: none;
   touch-action: pan-y;
 }
@@ -1391,6 +1391,28 @@ body.zen-mode .app-wrap {
 .zen-sub-btn:hover { background: rgba(255,255,255,0.14); }
 .zen-sub-btn.zen-close { background: #C0392B; border-color: #C0392B; color: #fff; }
 .zen-sub-btn.active { background: #4F7BFF; border-color: #4F7BFF; color: #fff; }
+
+
+/* ===== v15 Ink Layer Always On Top of Card Content ===== */
+.topic-card {
+  position: relative;
+  isolation: isolate;
+}
+.topic-card > .ink-canvas {
+  z-index: 60 !important;
+}
+body.mode-scroll .topic-card > .ink-canvas {
+  pointer-events: none;
+}
+body.mode-spen .topic-card > .ink-canvas {
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+body.mode-draw .topic-card > .ink-canvas {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
 
 </style>
 </head>
