@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gamedev-hub-v4';
+const CACHE_NAME = 'gamedev-hub-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -36,4 +36,8 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() => caches.match(event.request).then((hit) => hit || caches.match('./index.html')))
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
